@@ -4,7 +4,7 @@ import java.util.Objects;
 
 // One book in the catalog of the Book Review Platform.
 // Task 3: make this class abstract.
-public class Book {
+public abstract class Book {
     private static int nextId = 1;
 
     private int id;
@@ -71,18 +71,14 @@ public class Book {
     }
 
     // Task 3: turn these two methods into abstract methods. Book itself has no sensible answer.
-    public String format() {
-        return "?";
-    }
+    public abstract String format();
 
-    public String sizeInfo() {
-        return "?";
-    }
+    public abstract String sizeInfo();
 
     // Task 3: add the format and the size at the end, like this:
     //   #1 Dune by Frank Herbert (1965), Science fiction [audio, 1260 min]
     @Override
     public String toString() {
-        return "#" + id + " " + title + " by " + author + " (" + year + "), " + genre;
+        return "#" + id + " " + title + " by " + author + " (" + year + "), " + genre + " [" + format() + ", " + sizeInfo() +"]";
     }
 }

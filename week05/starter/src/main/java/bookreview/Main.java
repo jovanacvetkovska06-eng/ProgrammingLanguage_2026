@@ -12,6 +12,7 @@ public class Main {
         library.addBook(emma);
         library.addBook(neuromancer);
         library.addBook(new AudioBook("Persuasion", "Jane Austen", "Classic", 1817, 510));
+        library.addBook(new Comic("Watchman", "Alan Moore", 1817, 71, true));
 
         for (Book book : library.findBooks(1800, 2000)) {
             System.out.println(book);          // one call, four different answers

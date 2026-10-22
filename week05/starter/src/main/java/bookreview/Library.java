@@ -99,13 +99,23 @@ public class Library {
     // How many books each format has, for example {audio=1, ebook=2, printed=3}.
     // Every book can answer format(). You do not need instanceof here.
     public Map<String, Integer> countByFormat() {
-        return new TreeMap<>(); // TODO
+        Map<String, Integer> counts = new TreeMap<>();
+        for (Book book : books){
+            counts.put(book.format(), counts.getOrDefault(book.format(), 0) + 1);
+        }
+        return counts; // TODO
     }
 
     // The sum of the minutes of all audio books.
     // Only AudioBook has getMinutes(), so here you need instanceof with a pattern variable.
     public int totalListeningMinutes() {
-        return 0; // TODO
+        int minutes = 0;
+        for (Book book : books){
+            if (book instanceof AudioBook audioBook){
+               minutes += audioBook.getMinutes();
+            }
+        }
+        return minutes; // TODO
     }
 
     // ----- stretch tasks of week 4 -----
