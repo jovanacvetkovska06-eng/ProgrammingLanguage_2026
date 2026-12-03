@@ -17,27 +17,31 @@ import java.util.List;
 public class ReviewSummary {
 
     public static double average(List<Review> reviews) {
+        if (reviews.isEmpty()){
+            return 0.0;
+        }
         int sum = 0;
         for (Review r : reviews) {
             sum += r.rating();
         }
-        return sum / reviews.size();
+        return (double) sum / reviews.size();
     }
 
     public static double median(List<Review> reviews) {
         if (reviews.isEmpty()) {
             return 0.0;
         }
-        reviews.sort(Comparator.comparingInt(Review::rating));
-        int mid = reviews.size() / 2;
-        if (reviews.size() % 2 == 0) {
-            return (reviews.get(mid - 1).rating() + reviews.get(mid).rating()) / 2.0;
+        //reviews.sort(Comparator.comparingInt(Review::rating));
+        List<Integer> ratings = reviews.stream().map(Review::rating).sorted().toList();
+        int mid = ratings.size() / 2;
+        if (ratings.size() % 2 == 0) {
+            return (ratings.get(mid - 1) + ratings.get(mid)) / 2.0;
         }
-        return reviews.get(mid).rating();
+        return ratings.get(mid);
     }
 
     public static String label(double average) {
-        if (average > 4.5) {
+        if (average >= 4.5) {
             return "excellent";
         }
         if (average >= 3.0) {
@@ -49,7 +53,7 @@ public class ReviewSummary {
     public static int countBy(List<Review> reviews, String username) {
         int count = 0;
         for (Review r : reviews) {
-            if (r.user().getUsername() == username) {
+            if (r.user().getUsername().equals(username)) {
                 count++;
             }
         }
